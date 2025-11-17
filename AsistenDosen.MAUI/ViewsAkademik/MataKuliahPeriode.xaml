@@ -1,0 +1,142 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAkademik.MataKuliahPeriode"
+             Title="Mata Kuliah Periode"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="50" Spacing="20">
+
+            <!-- Judul -->
+            <Label Text="Input Mata Kuliah Semester"
+                   FontAttributes="Bold"
+                   FontSize="40"
+                   HorizontalOptions="Center"
+                   TextColor="#333"/>
+
+            <!-- Form Input -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Tahun Akademik:"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                <Picker x:Name="PickerTahunAkademik"
+                        TextColor="Black"
+                        BackgroundColor="White"
+                        Margin="0,0,0,10"
+                        ItemDisplayBinding="{Binding TahunSemesterDisplay}"/>
+
+                <Label Text="Pilih Mata Kuliah:"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                    <!-- SI -->
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="SI (Sistem Informasi)" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,20"/>
+                        <CollectionView x:Name="CVMataKuliahSI"
+                                        HeightRequest="350"
+                                        ItemsSource="{Binding MataKuliahSI}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackLayout Orientation="Horizontal" Padding="5">
+                                        <CheckBox IsChecked="{Binding IsSelected}" VerticalOptions="Center"/>
+                                        <Label Text="{Binding NamaMK}" VerticalOptions="Center" Margin="10,0,0,0"/>
+                                    </StackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- TI -->
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="TI (Teknik Informatika)" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,20"/>
+                        <CollectionView x:Name="CVMataKuliahTI"
+                                        HeightRequest="350"
+                                        ItemsSource="{Binding MataKuliahTI}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackLayout Orientation="Horizontal" Padding="5">
+                                        <CheckBox IsChecked="{Binding IsSelected}" VerticalOptions="Center"/>
+                                        <Label Text="{Binding NamaMK}" VerticalOptions="Center" Margin="10,0,0,0"/>
+                                    </StackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button Text="Simpan"
+                        BackgroundColor="#0078D7"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        Margin="0,30,0,0"
+                        Clicked="OnSimpanClicked"/>
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="2" Color="#ccc" Margin="0,20"/>
+
+            <!-- ====================== -->
+            <!-- ✳️ Bagian Data Periode -->
+            <!-- ====================== -->
+            <Label Text="Data Mata Kuliah Semester"
+                   FontAttributes="Bold"
+                   FontSize="24"
+                   HorizontalOptions="Center"/>
+
+            <!-- ✳️ Filter dan Search satu baris (rapi kanan-kiri) -->
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,10" VerticalOptions="Center">
+
+                <!-- Label + Picker di kiri -->
+                <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                    <Label Text="Tahun Akademik:"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                    <Picker x:Name="FilterTahunPicker"
+                            WidthRequest="300"
+                            ItemDisplayBinding="{Binding TahunSemesterDisplay}"
+                            SelectedIndexChanged="OnFilterTahunChanged"
+                            BackgroundColor="White"
+                            TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <!-- Label + Search di kanan -->
+                <HorizontalStackLayout Grid.Column="2" Spacing="5" VerticalOptions="Center">
+                    <Label Text="Cari Data:"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                    <SearchBar x:Name="SearchBarPeriode"
+                               Placeholder="Ketik nama atau kode mata kuliah..."
+                               TextChanged="OnSearchTextChanged"
+                               WidthRequest="350"
+                               BackgroundColor="White"
+                               TextColor="Black"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+
+
+            <!-- ✳️ Header Tabel -->
+            <Grid ColumnDefinitions="*,*,*" BackgroundColor="#eeeeee" Padding="10">
+                <Label Text="Kode MK" TextColor="Black" FontAttributes="Bold" Grid.Column="0" HorizontalOptions="Center"/>
+                <Label Text="Nama Mata Kuliah" TextColor="Black" FontAttributes="Bold" Grid.Column="1" HorizontalOptions="Center"/>
+                <Label Text="Tahun Akademik" TextColor="Black" FontAttributes="Bold" Grid.Column="2" HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- ✳️ Data -->
+            <CollectionView x:Name="CVPeriode" ItemsSource="{Binding FilteredPeriodeList}" HeightRequest="500">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,*,*" BackgroundColor="White" Margin="0,1">
+                            <Label Text="{Binding Kode_MK}" Grid.Column="0" HorizontalOptions="Center"/>
+                            <Label Text="{Binding NamaMK}" Grid.Column="1" HorizontalOptions="Center"/>
+                            <Label Text="{Binding TahunSemesterDisplay}" Grid.Column="2" HorizontalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

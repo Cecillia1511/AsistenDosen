@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.PresensiAsisten"
+             xmlns:converters="clr-namespace:AsistenDosen.MAUI.Converters"
+             Title="Presensi Asisten"
+             BackgroundColor="#f5f5f5">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="50,50" Spacing="16">
+
+            <Label Text="📋 Daftar Presensi Asisten"
+                   FontSize="40"
+                   Padding="0,0,0,20"
+                   FontAttributes="Bold"
+                   TextColor="#662382"
+                   HorizontalOptions="Center"/>
+
+            <Grid ColumnDefinitions="4*,Auto" Padding="0,0,0,10">
+                <SearchBar x:Name="SearchBarPresensi"
+                           Placeholder="Cari mata kuliah, materi, partner..."
+                           FontSize="16"
+                           TextColor="Black"
+                           TextChanged="OnSearchTextChanged"
+                           BackgroundColor="White"
+                           HeightRequest="42"
+                           Margin="0,0,10,0"/>
+
+                <Button Text="🔄 Muat Ulang"
+                        Grid.Column="1"
+                        BackgroundColor="#662382"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="42"
+                        Clicked="OnRefreshClicked"/>
+            </Grid>
+
+            <Label Text="Pilih Bulan"
+                   FontSize="23"
+                   TextColor="#662382"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <Picker x:Name="MonthPicker"
+                    SelectedIndexChanged="OnMonthChanged"
+                    BackgroundColor="White"
+                    HeightRequest="30"
+                    HorizontalOptions="Fill"
+                    TitleColor="#662382"
+                    TextColor="#111827"/>
+
+            <!-- Header -->
+            <Grid Padding="8" BackgroundColor="#EDE9FE" ColumnDefinitions="*,0.5*,0.5*,0.7*,0.5*,0.5*,2*,*,*"
+                  Margin="0,8,0,0">
+                <Label Text="Mata Kuliah" FontAttributes="Bold"/>
+                <Label Text="Kelas" FontAttributes="Bold" Grid.Column="1" HorizontalOptions="Center"/>
+                <Label Text="Prodi" FontAttributes="Bold" Grid.Column="2" HorizontalOptions="Center"/>
+                <Label Text="Tanggal" FontAttributes="Bold" Grid.Column="3" HorizontalOptions="Center"/>
+                <Label Text="Mulai" FontAttributes="Bold" Grid.Column="4" HorizontalOptions="Center"/>
+                <Label Text="Selesai" FontAttributes="Bold" Grid.Column="5" HorizontalOptions="Center"/>
+                <Label Text="Materi" FontAttributes="Bold" Grid.Column="6" Margin="20,0,0,0"/>
+                <Label Text="Partner" FontAttributes="Bold" Grid.Column="7"/>
+                <Label Text="Approval" FontAttributes="Bold" Grid.Column="8" HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- Isi -->
+            <CollectionView x:Name="PresensiListView"
+                            ItemsLayout="VerticalList"
+                            EmptyView="📭 Tidak ada presensi pada bulan ini 😌"
+                            BackgroundColor="LightGray"
+                            Margin="0,0,0,50">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15" ColumnDefinitions="*,0.5*,0.5*,0.7*,0.5*,0.5*,2*,*,*" 
+                              BackgroundColor="White"
+                              Margin="0,1">
+
+                            <Grid Grid.Column="0"
+                                  ColumnDefinitions="*,0.25*"
+                                  VerticalOptions="Center"
+                                  ColumnSpacing="4">
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding NamaMK}"
+                                       FontSize="13"
+                                       VerticalOptions="Center"
+                                       TextColor="Black" />
+
+                                <Label Grid.Column="1"
+                                       Text="*KP"
+                                       FontSize="13"
+                                       FontAttributes="Italic"
+                                       TextColor="Red"
+                                       VerticalOptions="Center"
+                                       IsVisible="{Binding KeteranganKP, Converter={StaticResource NullToBoolConverter}}" />
+                            </Grid>
+
+                            <Label Text="{Binding Kelas}" Grid.Column="1" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Text="{Binding Prodi}" Grid.Column="2" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Text="{Binding TanggalPertemuan, StringFormat='{0:dd MMM yyyy}'}" 
+                                   Grid.Column="3" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Text="{Binding JamMulai, StringFormat='{0:HH:mm}'}" Grid.Column="4" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Text="{Binding JamSelesai, StringFormat='{0:HH:mm}'}" Grid.Column="5" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Text="{Binding Materi}" Grid.Column="6" FontSize="13" LineBreakMode="TailTruncation" Margin="20,0,0,0" VerticalOptions="Center"/>
+                            <Label Text="{Binding Partner}" Grid.Column="7" FontSize="13" VerticalOptions="Center"/>
+
+                            <Button Text="{Binding StatusPertemuan}"
+                                    Grid.Column="8"
+                                    FontSize="12"
+                                    Padding="6,2"
+                                    CornerRadius="6"
+                                    Clicked="OnStatusClicked">
+
+                                <Button.Triggers>
+                                    <!-- Default Pending -->
+                                    <DataTrigger TargetType="Button" Binding="{Binding StatusPertemuan}" Value="Pending">
+                                        <Setter Property="BackgroundColor" Value="#EAB308"/>
+                                        <Setter Property="TextColor" Value="White"/>
+                                    </DataTrigger>
+
+                                    <!-- Approved -->
+                                    <DataTrigger TargetType="Button" Binding="{Binding StatusPertemuan}" Value="Approved">
+                                        <Setter Property="BackgroundColor" Value="#22C55E"/>
+                                        <Setter Property="TextColor" Value="White"/>
+                                    </DataTrigger>
+
+                                    <!-- Rejected -->
+                                    <DataTrigger TargetType="Button" Binding="{Binding StatusPertemuan}" Value="Rejected">
+                                        <Setter Property="BackgroundColor" Value="#EF4444"/>
+                                        <Setter Property="TextColor" Value="White"/>
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

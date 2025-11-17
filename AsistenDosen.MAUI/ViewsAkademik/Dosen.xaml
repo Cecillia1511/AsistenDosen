@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAkademik.Dosen"
+             Title="Data Dosen"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView x:Name="MainScrollView">
+        <VerticalStackLayout Padding="40" Spacing="20">
+
+            <Label Text="Input Data Dosen"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="40"
+                   Margin="0,10,0,30"
+                   TextColor="#333"/>
+
+            <!-- Input Form -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="NIP:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntryNIP"
+                       Placeholder="Masukkan NIP Dosen"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="Nama Dosen:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntryNama"
+                       Placeholder="Masukkan Nama Dosen"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+            </VerticalStackLayout>
+
+            <Button x:Name="BtnSimpan"
+                    Text="Simpan"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="OnSimpanClicked"/>
+
+            <BoxView HeightRequest="2" Color="#ccc" Margin="0,20"/>
+
+            <!-- Daftar Dosen -->
+            <Label Text="Data Dosen"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="28"/>
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <!-- Header -->
+                <Grid BackgroundColor="#eeeeee"
+                      Padding="10"
+                      ColumnDefinitions="*,*,*,*"
+                      RowDefinitions="Auto"
+                      Margin="0,0,0,5">
+
+                    <Label Text="NIP"
+                           FontAttributes="Bold"
+                           Grid.Column="0"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+
+                    <Label Text="Nama Dosen"
+                           FontAttributes="Bold"
+                           Grid.Column="1"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+
+                    <Label Text="Edit"
+                           FontAttributes="Bold"
+                           Grid.Column="2"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+
+                    <Label Text="Delete"
+                           FontAttributes="Bold"
+                           Grid.Column="3"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+                </Grid>
+
+                <!-- Isi Tabel -->
+                <CollectionView x:Name="DosenList">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                                  ColumnDefinitions="*,*,*,*"
+                                  RowDefinitions="Auto"
+                                  BackgroundColor="White"
+                                  Margin="0,1">
+                                <Label Text="{Binding NIP}"
+                                       Grid.Column="0"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       TextColor="Black"/>
+                                <Label Text="{Binding NamaDosen}"
+                                       Grid.Column="1"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       TextColor="Black"/>
+                                <Button Text="Edit"
+                                        Grid.Column="2"
+                                        BackgroundColor="#FFA500"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        WidthRequest="100"
+                                        Padding="8,2"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditClicked"/>
+                                <Button Text="Hapus"
+                                        Grid.Column="3"
+                                        BackgroundColor="#E81123"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        WidthRequest="80"
+                                        Padding="8,2"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteClicked"/>         
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

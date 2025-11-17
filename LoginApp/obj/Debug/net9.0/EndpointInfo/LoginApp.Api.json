@@ -5,7 +5,198 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Auth/login": {
+    "/api/AsistenDosen/by-tahun-akademik": {
+      "get": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "parameters": [
+          {
+            "name": "tahunAkademikId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/approved-jadwal/{nim}": {
+      "get": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "parameters": [
+          {
+            "name": "nim",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/presensi/checkin": {
+      "post": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/presensi/checkout": {
+      "post": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckOutRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckOutRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckOutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/presensi/asisten/{nim}": {
+      "get": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "parameters": [
+          {
+            "name": "nim",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/presensi/approve/{pertemuanId}": {
+      "put": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "parameters": [
+          {
+            "name": "pertemuanId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AsistenDosen/presensi/rekap/asisten/{nim}": {
+      "get": {
+        "tags": [
+          "AsistenDosen"
+        ],
+        "parameters": [
+          {
+            "name": "nim",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Auth/RegisterMahasiswa": {
       "post": {
         "tags": [
           "Auth"
@@ -14,17 +205,48 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/RegisterMahasiswaRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/RegisterMahasiswaRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/RegisterMahasiswaRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Auth/LoginMahasiswa": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MahasiswaLoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MahasiswaLoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MahasiswaLoginRequest"
               }
             }
           }
@@ -103,6 +325,28 @@
         }
       }
     },
+    "/api/Jadwal/tahun/{tahunId}/withAsisten": {
+      "get": {
+        "tags": [
+          "Jadwal"
+        ],
+        "parameters": [
+          {
+            "name": "tahunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Jadwal/tahun/{tahunId}": {
       "get": {
         "tags": [
@@ -114,8 +358,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "string"
             }
           }
         ],
@@ -138,72 +381,386 @@
         }
       }
     },
-    "/api/Mahasiswa/login": {
-      "post": {
-        "tags": [
-          "Mahasiswa"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Mahasiswa/register": {
-      "post": {
-        "tags": [
-          "Mahasiswa"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mahasiswa"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/MataKuliah/dropdown": {
       "get": {
         "tags": [
           "MataKuliah"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/daftar": {
+      "post": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Rekrutmen_ID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "NIM": {
+                    "type": "string"
+                  },
+                  "Nama": {
+                    "type": "string"
+                  },
+                  "Prodi": {
+                    "type": "string"
+                  },
+                  "Email": {
+                    "type": "string"
+                  },
+                  "NomorTelp": {
+                    "type": "string"
+                  },
+                  "PengalamanMengajar": {
+                    "type": "string"
+                  },
+                  "VideoUrl": {
+                    "type": "string"
+                  },
+                  "CurriculumVitae": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "SuratLamaran": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "Transkrip": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "TahunAkademik_ID": {
+                    "type": "string"
+                  },
+                  "MatkulDipilih": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "Rekrutmen_ID": {
+                  "style": "form"
+                },
+                "NIM": {
+                  "style": "form"
+                },
+                "Nama": {
+                  "style": "form"
+                },
+                "Prodi": {
+                  "style": "form"
+                },
+                "Email": {
+                  "style": "form"
+                },
+                "NomorTelp": {
+                  "style": "form"
+                },
+                "PengalamanMengajar": {
+                  "style": "form"
+                },
+                "VideoUrl": {
+                  "style": "form"
+                },
+                "CurriculumVitae": {
+                  "style": "form"
+                },
+                "SuratLamaran": {
+                  "style": "form"
+                },
+                "Transkrip": {
+                  "style": "form"
+                },
+                "TahunAkademik_ID": {
+                  "style": "form"
+                },
+                "MatkulDipilih": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/set-tahun-akademik": {
+      "post": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TahunAkademikRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TahunAkademikRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TahunAkademikRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/tahun-akademik-active": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/tahun-akademik": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/tahun/{tahunId}": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "parameters": [
+          {
+            "name": "tahunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/jadwal-mahasiswa/{nim}/{tahunId}": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "parameters": [
+          {
+            "name": "nim",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tahunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/pilih-jadwal": {
+      "post": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PilihJadwalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PilihJadwalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PilihJadwalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/approve-jadwal": {
+      "post": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/list-approve/{tahunId}": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "parameters": [
+          {
+            "name": "tahunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/toggle-approve-jadwal": {
+      "post": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveJadwalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/get-nim/{email}": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pendaftaran/list/{tahunId}": {
+      "get": {
+        "tags": [
+          "Pendaftaran"
+        ],
+        "parameters": [
+          {
+            "name": "tahunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -336,10 +893,63 @@
         }
       }
     },
+    "/api/Users/register/asistendosen": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Users/AsistenDosen": {
       "get": {
         "tags": [
           "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Users/nama/nim/{nim}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "nim",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -402,6 +1012,71 @@
   },
   "components": {
     "schemas": {
+      "ApproveJadwalRequest": {
+        "type": "object",
+        "properties": {
+          "nim": {
+            "type": "string",
+            "nullable": true
+          },
+          "jadwalIDs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "approve": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CheckInRequest": {
+        "type": "object",
+        "properties": {
+          "nim": {
+            "type": "string",
+            "nullable": true
+          },
+          "jadwal_ID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partner": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CheckOutRequest": {
+        "type": "object",
+        "properties": {
+          "nim": {
+            "type": "string",
+            "nullable": true
+          },
+          "jadwal_ID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "materi": {
+            "type": "string",
+            "nullable": true
+          },
+          "partner": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusHadir": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "JadwalRequest": {
         "type": "object",
         "properties": {
@@ -436,14 +1111,64 @@
         },
         "additionalProperties": false
       },
-      "Mahasiswa": {
+      "MahasiswaLoginRequest": {
         "type": "object",
         "properties": {
-          "gmail": {
+          "username": {
             "type": "string",
             "nullable": true
           },
           "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PilihJadwalRequest": {
+        "type": "object",
+        "properties": {
+          "nim": {
+            "type": "string",
+            "nullable": true
+          },
+          "jadwalIDs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterMahasiswaRequest": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "nullable": true
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TahunAkademikRequest": {
+        "type": "object",
+        "properties": {
+          "tahunAkademik_ID": {
             "type": "string",
             "nullable": true
           }

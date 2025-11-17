@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAkademik.TahunAkademik"
+             Title="Tahun Akademik"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView x:Name="MainScrollView">
+        <VerticalStackLayout Padding="40" Spacing="20">
+
+            <Label Text="Input Tahun Akademik"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="40"
+                   Margin="0,10,0,30"
+                   TextColor="#333"/>
+
+            <!-- Input Form -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Tahun Akademik:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntryTahun"
+                       Placeholder="Masukkan Tahun (contoh: 2025/2026)"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="Semester:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Picker x:Name="PickerSemester"
+                        Title="Pilih Semester"
+                        TextColor="Black"
+                        BackgroundColor="White">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Ganjil</x:String>
+                            <x:String>Genap</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </VerticalStackLayout>
+
+            <Button x:Name="BtnSimpan"
+                    Text="Simpan"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="OnSimpanClicked"/>
+
+            <BoxView HeightRequest="2" Color="#ccc" Margin="0,20"/>
+
+            <!-- Daftar Tahun Akademik -->
+            <Label Text="Data Tahun Akademik"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="28"/>
+
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <!-- Header -->
+                <Grid BackgroundColor="#eeeeee"
+                      Padding="10"
+                      ColumnDefinitions="*,*,*,*,*,*"
+                      RowDefinitions="Auto"
+                      Margin="0,0,0,5">
+
+                    <Label Text="ID" FontAttributes="Bold" Grid.Column="0" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Text="Tahun" FontAttributes="Bold" Grid.Column="1" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Text="Semester" FontAttributes="Bold" Grid.Column="2" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Text="Aktif" FontAttributes="Bold" Grid.Column="3" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Text="Edit" FontAttributes="Bold" Grid.Column="4" HorizontalOptions="Center" TextColor="Black"/>
+                    <Label Text="Delete" FontAttributes="Bold" Grid.Column="5" HorizontalOptions="Center" TextColor="Black"/>
+                </Grid>
+
+                <!-- Isi Tabel -->
+                <CollectionView x:Name="TahunAkademikList">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                                  ColumnDefinitions="*,*,*,*,*,*"
+                                  RowDefinitions="Auto"
+                                  BackgroundColor="White"
+                                  Margin="0,1">
+                                <Label Text="{Binding TahunAkademik_ID}" Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+                                <Label Text="{Binding Tahun}" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+                                <Label Text="{Binding Semester}" Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+                                <Label Text="{Binding IsActive}" Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+
+                                <Button Text="Edit"
+                                        Grid.Column="4"
+                                        BackgroundColor="#FFA500"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        WidthRequest="100"
+                                        Padding="8,2"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditClicked"/>
+
+                                <Button Text="Hapus"
+                                        Grid.Column="5"
+                                        BackgroundColor="#E81123"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        WidthRequest="80"
+                                        Padding="8,2"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteClicked"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,15 +1,148 @@
 [
   {
-    "ContainingType": "LoginApp.Api.Controllers.AuthController",
-    "Method": "Login",
-    "RelativePath": "api/Auth/login",
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "GetApprovedJadwalByNim",
+    "RelativePath": "api/AsistenDosen/approved-jadwal/{nim}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nim",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "GetAsistenDosenByTahunAkademik",
+    "RelativePath": "api/AsistenDosen/by-tahun-akademik",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tahunAkademikId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "UpdateStatusApprove",
+    "RelativePath": "api/AsistenDosen/presensi/approve/{pertemuanId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pertemuanId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "status",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "GetPresensiByAsisten",
+    "RelativePath": "api/AsistenDosen/presensi/asisten/{nim}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nim",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "CheckIn",
+    "RelativePath": "api/AsistenDosen/presensi/checkin",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "login",
-        "Type": "LoginApp.Api.Models.User",
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.CheckInRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "CheckOut",
+    "RelativePath": "api/AsistenDosen/presensi/checkout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.CheckOutRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AsistenDosen.API.Controllers.AsistenDosenController",
+    "Method": "GetRekapPresensiByAsisten",
+    "RelativePath": "api/AsistenDosen/presensi/rekap/asisten/{nim}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nim",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthController",
+    "Method": "LoginMahasiswa",
+    "RelativePath": "api/Auth/LoginMahasiswa",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.MahasiswaLoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AuthController",
+    "Method": "RegisterMahasiswa",
+    "RelativePath": "api/Auth/RegisterMahasiswa",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.RegisterMahasiswaRequest",
         "IsRequired": true
       }
     ],
@@ -71,7 +204,23 @@
     "Parameters": [
       {
         "Name": "tahunId",
-        "Type": "System.Int32",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.API.Controllers.JadwalController",
+    "Method": "GetByTahunWithAsisten",
+    "RelativePath": "api/Jadwal/tahun/{tahunId}/withAsisten",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tahunId",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -88,38 +237,6 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "LoginApp.Api.Controllers.MahasiswaController",
-    "Method": "LoginMahasiswa",
-    "RelativePath": "api/Mahasiswa/login",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "mahasiswa",
-        "Type": "LoginApp.Api.Models.Mahasiswa",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "LoginApp.Api.Controllers.MahasiswaController",
-    "Method": "RegisterMahasiswa",
-    "RelativePath": "api/Mahasiswa/register",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "mahasiswa",
-        "Type": "LoginApp.Api.Models.Mahasiswa",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "MataKuliahController",
     "Method": "GetDropdown",
     "RelativePath": "api/MataKuliah/dropdown",
@@ -127,6 +244,251 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "ApproveJadwal",
+    "RelativePath": "api/Pendaftaran/approve-jadwal",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.ApproveJadwalRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "Daftar",
+    "RelativePath": "api/Pendaftaran/daftar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Rekrutmen_ID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "NIM",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Nama",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Prodi",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "NomorTelp",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PengalamanMengajar",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "VideoUrl",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "CurriculumVitae",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "SuratLamaran",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "Transkrip",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "TahunAkademik_ID",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "MatkulDipilih",
+        "Type": "System.Collections.Generic.List\u00601[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetNimByEmail",
+    "RelativePath": "api/Pendaftaran/get-nim/{email}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "email",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetJadwalMahasiswa",
+    "RelativePath": "api/Pendaftaran/jadwal-mahasiswa/{nim}/{tahunId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nim",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "tahunId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetListApprove",
+    "RelativePath": "api/Pendaftaran/list-approve/{tahunId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tahunId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetDaftarPendaftar",
+    "RelativePath": "api/Pendaftaran/list/{tahunId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tahunId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "PilihJadwal",
+    "RelativePath": "api/Pendaftaran/pilih-jadwal",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.PilihJadwalRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "SetTahunAkademik",
+    "RelativePath": "api/Pendaftaran/set-tahun-akademik",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "LoginApp.Api.Models.TahunAkademikRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetTahunAkademik",
+    "RelativePath": "api/Pendaftaran/tahun-akademik",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetActiveTahunAkademik",
+    "RelativePath": "api/Pendaftaran/tahun-akademik-active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "GetMatkulByTahun",
+    "RelativePath": "api/Pendaftaran/tahun/{tahunId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tahunId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.PendaftaranController",
+    "Method": "ToggleApproveJadwal",
+    "RelativePath": "api/Pendaftaran/toggle-approve-jadwal",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "LoginApp.Api.Models.ApproveJadwalRequest",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": []
   },
   {
@@ -197,8 +559,40 @@
   },
   {
     "ContainingType": "LoginApp.Api.Controllers.UsersController",
+    "Method": "GetNamaByNim",
+    "RelativePath": "api/Users/nama/nim/{nim}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nim",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.UsersController",
     "Method": "Register",
     "RelativePath": "api/Users/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "LoginApp.Api.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "LoginApp.Api.Controllers.UsersController",
+    "Method": "RegisterAsistenDosen",
+    "RelativePath": "api/Users/register/asistendosen",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,

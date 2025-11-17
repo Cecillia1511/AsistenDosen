@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:AsistenDosen.Maui.ViewModels"
+             x:Class="AsistenDosen.MAUI.LoginPage"
+             Title="LoginPage"
+             BackgroundColor="#f5f5f5">
+
+
+    <!-- <AbsoluteLayout> -->
+
+        <!-- Background image -->
+       <!-- <Image Source="bglogin.png"
+               Aspect="AspectFill"
+               AbsoluteLayout.LayoutBounds="0,0,1,1"
+               AbsoluteLayout.LayoutFlags="All"/>
+
+
+        <ScrollView AbsoluteLayout.LayoutBounds="0,0,1,1"
+                    AbsoluteLayout.LayoutFlags="All"> -->
+
+        <ScrollView>
+
+            <VerticalStackLayout BackgroundColor="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+            <!-- Foto Logo Untar-->
+            <Frame BackgroundColor="Transparent" Margin="0,-60,0,0" Padding="0">
+                <Image Source="logountar.png" WidthRequest="450" HeightRequest="400" VerticalOptions="Center" HorizontalOptions="Center"></Image>
+            </Frame>
+
+            <!--Welcome-->
+            <StackLayout Orientation="Vertical" Spacing="10" Margin="0,-60,0,0">
+                <Label Text="TARAssist" FontAttributes="Bold" TextColor="Black" FontSize="Header" HorizontalOptions="Center"></Label>
+                <Label Text="Portal Asisten Dosen FTI UNTAR" FontAttributes="Bold" TextColor="Black" FontSize="30" HorizontalOptions="Center"></Label>
+            </StackLayout>
+
+            <!--Username and password-->
+            <Grid RowDefinitions="*,*,*" Margin="0,50,0,0" Padding="10" RowSpacing="10" HorizontalOptions="Center">
+                <!--Username-->
+                <StackLayout Orientation="Horizontal">
+                    <Image Source="icon_user2.png" WidthRequest="30" HeightRequest="30"></Image>
+                    <Entry Text="{Binding Username}" WidthRequest="400" HeightRequest="50" Margin="10,0,0,0" Placeholder="Username" TextColor="Black" FontAttributes="Bold"></Entry>
+                </StackLayout>
+
+                <!--Password-->
+                <StackLayout Orientation="Horizontal" Grid.Row="1">
+                    <Image Source="icon_lock.png" BackgroundColor="Transparent" WidthRequest="30" HeightRequest="30"></Image>
+                    <Entry Text="{Binding Password}" IsPassword="True" WidthRequest="400" HeightRequest="50" Margin="10,0,0,0" Placeholder="Password" TextColor="Black" FontAttributes="Bold"></Entry>
+                </StackLayout>
+
+            </Grid>
+
+            <!-- Sign In dan Lupa Password sejajar -->
+            <Grid ColumnDefinitions="*,*" Margin="20,10,20,0" Padding="10">
+                <!-- Lupa Password di kiri -->
+                <Label Text="Lupa Password?" 
+                       TextColor="Blue" 
+                       FontAttributes="Bold" 
+                       FontSize="Small"
+                       Margin="0,0,100,0"
+                       VerticalOptions="Center"
+                       HorizontalOptions="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <!-- Sign In di kanan -->
+                <Button Grid.Column="1"
+                        Command="{Binding SignInCommand}"
+                        FontAttributes="Bold"
+                        Text="Sign In"
+                        CornerRadius="10"
+                        FontSize="20"
+                        WidthRequest="180"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center" />
+            </Grid>
+
+
+            <!--Sign Up-->
+            <StackLayout Margin="0,55,0,50" Orientation="Horizontal" HorizontalOptions="Center">
+                <Label Text="New User?" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Blue" FontSize="Small"></Label>
+                <Button Text="Sign Up" 
+                 Command="{Binding SignUpCommand}"
+                 FontSize="Small" 
+                 TextColor="Green" 
+                 FontAttributes="Bold" 
+                 BorderWidth="0" 
+                 VerticalOptions="Center" 
+                 WidthRequest="100" 
+                 Margin="40,0,0,0" 
+                 BackgroundColor="Transparent" />
+            </StackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+    <!-- </AbsoluteLayout> -->
+
+</ContentPage>

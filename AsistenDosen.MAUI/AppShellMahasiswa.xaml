@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="AsistenDosen.MAUI.AppShellMahasiswa"
+       xmlns:local="clr-namespace:AsistenDosen.MAUI"
+       xmlns:views="clr-namespace:AsistenDosen.MAUI.ViewsMahasiswa"
+       xmlns:viewmodel="clr-namespace:AsistenDosen.MAUI.ViewModels"
+       x:DataType="viewmodel:AppShellViewModel"
+       Shell.TabBarIsVisible="False"
+       Shell.FlyoutBackgroundColor="White">
+
+    
+    <Shell.FlyoutContentTemplate>
+        <DataTemplate>
+            <ScrollView>
+                <StackLayout Padding="10" Spacing="0">
+
+                    <!-- Home -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//home" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="home_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Home"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Input -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//rekrutmen" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="rekrutmen.jpg"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Rekrutmen"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- MilihJadwal -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//pilihjadwal" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="schedule_icon.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Milih Jadwal"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               TextColor="Black" />
+                    </Grid>
+
+                </StackLayout>
+            </ScrollView>
+        </DataTemplate>
+    </Shell.FlyoutContentTemplate>
+
+
+
+    <!-- Flyout Items -->
+    <FlyoutItem Title="Home" Icon="home_icon.png" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:MahasiswaHomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Rekrutmen" Icon="rekrutmen.jpg" Route="rekrutmen">
+        <ShellContent ContentTemplate="{DataTemplate views:Rekrutmen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Milih Jadwal" Icon="schedule_icon.png" Route="pilihjadwal">
+        <ShellContent ContentTemplate="{DataTemplate views:MenentukanJadwal}" />
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="20">
+            <Button Command="{Binding LogoutCommand}"
+            BackgroundColor="Red"
+            Text="Logout"
+            TextColor="White"
+            FontAttributes="Bold"
+            FontSize="20"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

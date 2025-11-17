@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.DataPendaftaran"
+             x:Name="DataPendaftaranPage"
+             xmlns:local="clr-namespace:AsistenDosen.MAUI.ViewModels"
+             Title="Data Pendaftaran Asisten Dosen"
+             BackgroundColor="#f5f5f5">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="40" Spacing="15">
+
+                <!-- Header -->
+                <Label Text="📋 Data Pendaftaran Asisten Dosen"
+                       FontAttributes="Bold"
+                       FontSize="30"
+                       TextColor="Black"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,20"/>
+
+                <!-- Tahun Akademik + Search -->
+                <Grid ColumnDefinitions="auto, auto, *"
+                      Padding="0,0,0,50"
+                      ColumnSpacing="30"
+                      VerticalOptions="Center">
+
+                    <!-- Label -->
+                    <Label Grid.Column="0"
+                           Text="Tahun Perkuliahan"
+                           FontAttributes="Bold"
+                           FontSize="28"
+                           TextColor="Black"
+                           VerticalOptions="Center" />
+
+                    <!-- Tombol Tahun Akademik -->
+                    <Button Grid.Column="1"
+                            Text="{Binding TahunAkademikLabel}"
+                            Command="{Binding ToggleTahunAkademikDropdownCommand}"
+                            TextColor="Black"
+                            FontAttributes="Bold"
+                            BorderColor="#ccc"
+                            BackgroundColor="LightGray"
+                            FontSize="22"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            WidthRequest="400"
+                            Padding="15,0"
+                            VerticalOptions="Center" />
+
+                    <!-- 🔍 Search -->
+                    <Entry Grid.Column="2"
+                           x:Name="SearchEntry"
+                           Placeholder="Cari nama, NIM, matkul, atau nama..."
+                           FontSize="18"
+                           HeightRequest="40"
+                           Margin="30,0,0,0"
+                           WidthRequest="400"
+                           BackgroundColor="White"
+                           PlaceholderColor="Gray"
+                           TextColor="Black"
+                           TextChanged="OnSearchTextChanged"
+                           VerticalOptions="Center"
+                           HorizontalOptions="End" />
+
+                </Grid>
+
+                <!-- Dropdown List -->
+                <Frame IsVisible="{Binding IsTahunAkademikDropdownVisible}"
+                       BorderColor="#ddd"
+                       CornerRadius="8"
+                       Padding="0"
+                       HasShadow="True"
+                       Margin="0,-5,0,0">
+                    <CollectionView ItemsSource="{Binding FilteredTahunAkademikList}"
+                                    SelectionChanged="OnTahunSelected"
+                                    SelectionMode="Single"
+                                    HeightRequest="150"
+                                    BackgroundColor="White">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding Label}"
+                                       Padding="12"
+                                       FontSize="16"
+                                       TextColor="Black" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Frame>
+
+
+                <!-- Header Kolom -->
+                <Frame BorderColor="#ccc"
+                       CornerRadius="6"
+                       Padding="5"
+                       BackgroundColor="#f0f0f0"
+                       Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="100,*,100,*,150,*,120,70,70,70,80,150">
+                        <Label Grid.Column="0" Text="NIM" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="1" Text="Nama" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="2" Text="Prodi" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="3" Text="Email" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="4" Text="No Telp" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="5" Text="Mata Kuliah" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="6" Text="Pengalaman" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="7" Text="Video" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="8" Text="CV" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="9" Text="Surat" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="10" Text="Transkrip" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="11" Text="Tanggal" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Data -->
+                <CollectionView ItemsSource="{Binding PendaftarList}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BorderColor="#ddd"
+                                   CornerRadius="6"
+                                   Padding="5"
+                                   BackgroundColor="White"
+                                   Margin="0,2">
+                                <Grid ColumnDefinitions="100,*,100,*,100,*,120,70,70,70,80,150">
+
+                                    <!-- Baris Utama -->
+                                    <Label Grid.Column="0" Text="{Binding Nim}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding Nama}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="{Binding Prodi}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+                                    <Label Grid.Column="3" Text="{Binding Email}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+                                    <Label Grid.Column="4" Text="{Binding NomorTelp}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+
+                                    <!-- Mata Kuliah -->
+                                    <Frame Grid.Column="5"
+                                           Padding="3"
+                                           Margin="20,0,3,0"
+                                           VerticalOptions="Center"
+                                           BackgroundColor="White">
+                                        <VerticalStackLayout Spacing="3">
+                                            <CollectionView ItemsSource="{Binding MataKuliah}" >
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Label Text="{Binding NamaMK}"
+                                                               FontSize="14"
+                                                               TextColor="Black"/>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+                                            </CollectionView>
+                                        </VerticalStackLayout>
+                                    </Frame>
+
+                                    <!-- Pengalaman -->
+                                    <Label Grid.Column="6" Text="{Binding PengalamanMengajar}" TextColor="Black" FontSize="14" VerticalOptions="Center"/>
+
+                                    <!-- Video -->
+                                    <Label Grid.Column="7" Text="🎬" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer 
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenVideoCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                    
+                                    <!-- Coba lagi CV-->
+                                    <Image Grid.Column="8" Source="file_icon.png" HeightRequest="25" WidthRequest="25" HorizontalOptions="Center">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={x:Reference DataPendaftaranPage}, Path=BindingContext.OpenFileCommand}"
+                                                CommandParameter="{Binding CurriculumVitae}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <!-- Surat Lamaran -->
+                                    <Image Grid.Column="9" Source="file_icon.png" HeightRequest="25" WidthRequest="25" HorizontalOptions="Center">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenFileCommand}"
+                                                CommandParameter="{Binding SuratLamaran}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <!-- Transkrip -->
+                                    <Image Grid.Column="10" Source="file_icon.png" HeightRequest="25" WidthRequest="25" HorizontalOptions="Center">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenFileCommand}"
+                                                CommandParameter="{Binding Transkrip}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+
+                                    <!-- Tanggal -->
+                                    <Label Grid.Column="11"
+                                           Text="{Binding TanggalDaftar, StringFormat='{0:dd/MM/yyyy}'}"
+                                           TextColor="Black"
+                                           FontSize="14"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

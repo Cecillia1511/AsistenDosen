@@ -1,8 +1,8 @@
 ﻿using LoginApp.Maui.Models;
 using Microsoft.Extensions.Configuration;
-using System.Diagnostics; 
+using System.Diagnostics;
 
-namespace LoginApp.Maui 
+namespace LoginApp.Maui
 {
     public partial class App : Application 
     {
@@ -24,9 +24,19 @@ namespace LoginApp.Maui
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"App init error: {ex}");
+                Debug.WriteLine($"App init error: {ex.Message}");
                 throw;
             }
+        }
+
+        private void InitializeComponent()
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override Window CreateWindow(IActivationState? activationState)
+        {
+            return new Window(new AppShell());
         }
     }
 }

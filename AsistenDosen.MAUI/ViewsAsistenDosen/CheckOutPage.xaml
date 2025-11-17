@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAsistenDosen.CheckOutPage"
+             Title="Check-Out Asisten"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="70,20" Spacing="16">
+
+            <Label Text="Presensi Check-Out"
+                   FontSize="35"
+                   Margin="0,30,0,0"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Pastikan isi materi dan partner sebelum check-out."
+                   FontSize="14"
+                   TextColor="#475569"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+            <!-- Informasi waktu -->
+            <Frame BackgroundColor="#E2E8F0" Padding="10" CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label x:Name="lblTanggal"
+                           Text="Tanggal: -"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B" />
+                    <Label x:Name="lblWaktu"
+                           Text="Waktu: -"
+                           TextColor="#334155" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Pilih Jadwal -->
+            <Label Text="Mata Kuliah - Kelas"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+            <Picker x:Name="pickerJadwal"
+                    Title="Pilih Jadwal"
+                    TitleColor="#94A3B8"
+                    BackgroundColor="White"
+                    TextColor="#1E293B"
+                    FontSize="14" />
+
+            <!-- Materi -->
+            <Label Text="Materi Hari Ini"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+            <Editor x:Name="txtMateri"
+                    Placeholder="Contoh: Sorting dan Searching Array"
+                    TextColor="Black"
+                    AutoSize="TextChanges"
+                    BackgroundColor="White"
+                    HeightRequest="80"/>
+
+            <!-- Keterangan Kelas Pengganti -->
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <CheckBox x:Name="chkKelasPengganti"
+                  Color="#DC2626" />
+                <Label Text="Kelas Pengganti (KP)"
+               FontAttributes="Bold"
+               VerticalOptions="Center"
+               TextColor="#1E293B" />
+            </HorizontalStackLayout>
+
+            <!-- Dropdown Partner Asisten -->
+            <Label Text="Partner Asisten"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+            <Picker x:Name="pickerPartner"
+                    Title="Pilih Partner Asisten"
+                    TitleColor="#94A3B8"
+                    BackgroundColor="White"
+                    TextColor="#1E293B"
+                    FontSize="14" />
+
+            <!-- Tombol -->
+            <Button Text="📤 Check-Out Sekarang"
+                    x:Name="btnCheckOut"
+                    BackgroundColor="#DC2626"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="OnCheckOutClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

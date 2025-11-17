@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.PendaftaranAsistenDosen"
+             x:Name="Page"
+             Title="Pendaftaran Asisten Dosen"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="70,40" Spacing="25">
+
+            <!-- Judul -->
+            <Label Text="Form Pendaftaran Asisten Dosen"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="DarkRed"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <Grid ColumnDefinitions="Auto,*" RowSpacing="10" ColumnSpacing="20">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ======= Tahun Akademik ======= -->
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="Tahun Akademik"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <!-- Grid dengan 2 kolom: dropdown + tombol simpan -->
+                <Grid Grid.Row="0" Grid.Column="1" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Dropdown Tahun Akademik -->
+                    <Grid Grid.Column="0" RowSpacing="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Frame Grid.Row="0" BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                            <Button Text="{Binding TahunAkademikLabel}"
+                                    Command="{Binding ToggleTahunAkademikDropdownCommand}"
+                                    BackgroundColor="White"
+                                    TextColor="Black"
+                                    HeightRequest="45"/>
+                        </Frame>
+
+                        <Frame Grid.Row="1" IsVisible="{Binding IsTahunAkademikDropdownVisible}"
+                                BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="1">
+                            <VerticalStackLayout>
+                                <SearchBar Placeholder="Cari tahun akademik..."
+                           Text="{Binding TahunAkademikSearchText}" />
+                                <CollectionView ItemsSource="{Binding FilteredTahunAkademikList}"
+                                SelectionMode="Single"
+                                SelectionChanged="OnTahunAkademikSelected"
+                                HeightRequest="150"
+                                BackgroundColor="White">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Label Text="{Binding Label}" Padding="12" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+
+                    <!-- Tombol Simpan -->
+                    <Button Grid.Column="1"
+                            Text="Set Tahun Akademik"
+                            BackgroundColor="DarkRed"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="45"
+                            WidthRequest="250"
+                            VerticalOptions="Start"
+                            Clicked="OnSaveTahunAkademikClicked"/>
+                </Grid>
+
+                <!-- Nama -->
+                <Label Grid.Row="1" Grid.Column="0" 
+                       Text="Nama Lengkap" 
+                       VerticalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Entry Grid.Row="1" Grid.Column="1"
+                       x:Name="namaEntry"
+                       Placeholder="Masukkan nama lengkap"
+                       BackgroundColor="#eeeeee"
+                       TextColor="Black"
+                       HeightRequest="45"/>
+
+                <!-- NIM -->
+                <Label Grid.Row="2" Grid.Column="0" 
+                       Text="NIM" 
+                       VerticalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Entry Grid.Row="2" Grid.Column="1"
+                       x:Name="nimEntry"
+                       Placeholder="Masukkan NIM"
+                       TextColor="Black"
+                       BackgroundColor="#eeeeee"
+                       HeightRequest="45"/>
+
+                <!-- Prodi -->
+                <Label Grid.Row="3" Grid.Column="0"
+                       Text="Program Studi"
+                       VerticalOptions="Center"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Grid Grid.Row="3" Grid.Column="1" RowSpacing="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Tombol Pilih Prodi -->
+                    <Frame Grid.Row="0"  Padding="0" HasShadow="False" Background="#f5f5f5">
+                        <Button Text="{Binding SelectedProdiText}" 
+                                Clicked="OnToggleProdiDropdownClicked"
+                                BackgroundColor="White"
+                                Background="#eeeeee"
+                                TextColor="Black"
+                                HorizontalOptions="Start"
+                                WidthRequest="250"
+                                FontAttributes="Bold"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <!-- Dropdown Prodi -->
+                    <Frame Grid.Row="1" IsVisible="{Binding IsProdiDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <CollectionView ItemsSource="{Binding ProdiList}"
+                                        SelectionMode="Single"
+                                        SelectionChanged="OnProdiSelected"
+                                        HeightRequest="100"
+                                        BackgroundColor="White">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding}" Padding="12" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Frame>
+                </Grid>
+
+                <!-- Gmail -->
+                <Label Grid.Row="4" Grid.Column="0" 
+                       Text="Email Untar" 
+                       VerticalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Entry Grid.Row="4" Grid.Column="1"
+                       x:Name="gmailEntry"
+                       Placeholder="contoh@untar.ac.id"
+                       Keyboard="Email"
+                       TextColor="Black"
+                       BackgroundColor="#eeeeee"
+                       HeightRequest="45" />
+
+                <!-- Telepon -->
+                <Label Grid.Row="5" Grid.Column="0" 
+                       Text="Nomor Telepon" 
+                       VerticalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Entry Grid.Row="5" Grid.Column="1"
+                       x:Name="telpEntry"
+                       Placeholder="08xxxxxxxxxx"
+                       Keyboard="Telephone"
+                       TextColor="Black"
+                       BackgroundColor="#eeeeee"
+                       HeightRequest="45" />
+
+                <!-- Pengalaman -->
+                <Label Grid.Row="6" Grid.Column="0"
+                       Text="Pengalaman Mengajar"
+                       VerticalOptions="Center"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Grid Grid.Row="6" Grid.Column="1" RowSpacing="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Tombol Pilih Pengalaman -->
+                    <Frame Grid.Row="6"  Padding="0" HasShadow="False" Background="#f5f5f5">
+                        <Button Text="{Binding SelectedPengalamanText}" 
+                                Clicked="OnTogglePengalamanDropdownClicked"
+                                BackgroundColor="White"
+                                Background="#eeeeee"
+                                TextColor="Black"
+                                HorizontalOptions="Start"
+                                WidthRequest="250"
+                                FontAttributes="Bold"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <!-- Dropdown Pengalaman -->
+                    <Frame Grid.Row="1" IsVisible="{Binding IsPengalamanDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <CollectionView ItemsSource="{Binding PengalamanList}"
+                                        SelectionMode="Single"
+                                        SelectionChanged="OnPengalamanSelected"
+                                        HeightRequest="100"
+                                        BackgroundColor="White">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding}" Padding="12" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Frame>
+                </Grid>
+
+
+            </Grid>
+
+            <!-- Grid untuk Matkul SI & TI -->
+            <Grid ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="20">
+                <!-- Kolom Kiri: SI -->
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Mata Kuliah - Sistem Informasi" 
+                            FontSize="20" FontAttributes="Bold" TextColor="Black" Margin="0,0,0,10"/>
+                    <CollectionView x:Name="matkulSI" SelectionMode="None" >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <HorizontalStackLayout Padding="0">
+                                    <CheckBox CheckedChanged="OnMatkulSICheckedChanged"/>
+                                    <Label Text="{Binding NamaMK}" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Kolom Kanan: TI -->
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Mata Kuliah - Teknik Informatika" 
+               FontSize="20" FontAttributes="Bold" TextColor="Black" Margin="0,0,0,10" />
+                    <CollectionView x:Name="matkulTI" SelectionMode="None" >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <HorizontalStackLayout Padding="0">
+                                    <CheckBox CheckedChanged="OnMatkulTICheckedChanged"/>
+                                    <Label Text="{Binding NamaMK}" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Upload Files -->
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="50" Padding="0,5">
+
+                <!-- Video -->
+                <Label Grid.Row="0" Grid.Column="0" 
+                       Text="Video YouTube" 
+                       VerticalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold"/>
+                <Entry Grid.Row="0" Grid.Column="1"
+                       x:Name="videoEntry"
+                       Placeholder="   https://youtube.com/..."
+                       Keyboard="Url"
+                       FontSize="16"
+                       TextColor="Black"
+                       BackgroundColor="#eeeeee"
+                       HeightRequest="45" />
+
+                <!-- CV -->
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="Curriculum Vitae"
+                       VerticalOptions="Center"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Border Grid.Row="1" Grid.Column="1"
+                        Padding="7"
+                        Stroke="#ccc"
+                        Background="#eeeeee"
+                        StrokeShape="RoundRectangle 8"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUploadCVClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{Binding CVFileName}"
+                           TextColor="Black"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Start"
+                           Padding="15,0,0,0"/>
+                </Border>
+
+                <!-- Surat Lamaran -->
+                <Label Grid.Row="2" Grid.Column="0"
+                       Text="Surat Lamaran"
+                       VerticalOptions="Center"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Border Grid.Row="2" Grid.Column="1"
+                        Padding="7"
+                        Stroke="#ccc"
+                        Background="#eeeeee"
+                        StrokeShape="RoundRectangle 8"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUploadSuratClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{Binding SuratFileName}"
+                           TextColor="Black"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Start"
+                           Padding="15,0,0,0"/>
+                </Border>
+
+                <!-- Transkrip -->
+                <Label Grid.Row="4" Grid.Column="0"
+                       Text="Transkrip"
+                       VerticalOptions="Center"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Border Grid.Row="4" Grid.Column="1"
+                        Padding="7"
+                        Stroke="#ccc"
+                        Background="#eeeeee"
+                        StrokeShape="RoundRectangle 8"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUploadTranskripClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{Binding TranskripFileName}"
+                           TextColor="Black"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Start"
+                           Padding="15,0,0,0"/>
+                </Border>
+
+            </Grid>
+
+            <!-- Submit -->
+            <Button Text="Kirim Formulir"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"
+                    Clicked="OnSubmitClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

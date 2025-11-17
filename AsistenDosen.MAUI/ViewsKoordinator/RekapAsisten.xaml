@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.RekapAsisten"
+             xmlns:converters="clr-namespace:AsistenDosen.MAUI.Converters"
+             Title="Rekap Presensi Asisten"
+             BackgroundColor="#f5f5f5">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:NullToBoolInverseConverter x:Key="NullToBoolInverseConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+
+    <ScrollView>
+        <VerticalStackLayout Padding="100,50" Spacing="16">
+
+            <Label Text="📊 Rekapitulasi Presensi Asisten"
+                   FontSize="38"
+                   Padding="0,0,0,20"
+                   FontAttributes="Bold"
+                   TextColor="#3366cc"
+                   HorizontalOptions="Center"/>
+
+            <Grid ColumnDefinitions="4*,Auto" Padding="0,0,0,10">
+                <SearchBar x:Name="SearchBarRekap"
+                           Placeholder="Cari mata kuliah, materi, partner..."
+                           FontSize="16"
+                           TextColor="Black"
+                           TextChanged="OnSearchTextChanged"
+                           BackgroundColor="White"
+                           HeightRequest="42"
+                           Margin="0,0,10,0"/>
+
+                <Button Text="🔄 Muat Ulang"
+                        Grid.Column="1"
+                        BackgroundColor="#3366cc"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="42"
+                        Clicked="OnRefreshClicked"/>
+            </Grid>
+
+            <Label Text="Pilih Bulan"
+                   FontSize="23"
+                   TextColor="#3366cc"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <Picker x:Name="MonthPicker"
+                    SelectedIndexChanged="OnMonthChanged"
+                    BackgroundColor="White"
+                    HeightRequest="30"
+                    HorizontalOptions="Fill"
+                    TitleColor="#3366cc"
+                    TextColor="#111827"/>
+
+            <!-- Header -->
+            <Grid Padding="8" BackgroundColor="#E0E7FF"
+                  ColumnDefinitions="0.7*,1.2*,0.7*,0.7*,0.9*,0.9*,0.9*,2*,1.2*"
+                  Margin="0,8,0,0">
+
+                <Label Text="Kode MK" FontAttributes="Bold"/>
+                <Label Text="Mata Kuliah" FontAttributes="Bold" Grid.Column="1"/>
+                <Label Text="Kelas" FontAttributes="Bold" Grid.Column="2" HorizontalOptions="Center"/>
+                <Label Text="Prodi" FontAttributes="Bold" Grid.Column="3" HorizontalOptions="Center"/>
+                <Label Text="Tanggal" FontAttributes="Bold" Grid.Column="4" HorizontalOptions="Center"/>
+                <Label Text="Jam Mulai" FontAttributes="Bold" Grid.Column="5" HorizontalOptions="Center"/>
+                <Label Text="Jam Selesai" FontAttributes="Bold" Grid.Column="6" HorizontalOptions="Center"/>
+                <Label Text="Materi" FontAttributes="Bold" Grid.Column="7" Margin="20,0,0,0"/>
+                <Label Text="Partner" FontAttributes="Bold" Grid.Column="8" HorizontalOptions="Center"/>
+            </Grid>
+
+            <!-- Isi -->
+            <CollectionView x:Name="RekapListView"
+                            ItemsLayout="VerticalList"
+                            EmptyView="📭 Belum ada rekap presensi yang disetujui 😌"
+                            BackgroundColor="LightGray">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="6" 
+                              ColumnDefinitions="0.7*,1.2*,0.7*,0.7*,0.9*,0.9*,0.9*,2*,1.2*"
+                              BackgroundColor="White"
+                              Margin="0,1">
+
+                            <Label Text="{Binding KodeMK}" Grid.Column="0" FontSize="13"/>
+
+                            <Grid Grid.Column="1"
+                                  ColumnDefinitions="*,Auto"
+                                  VerticalOptions="Center"
+                                  HorizontalOptions="FillAndExpand">
+
+                                <Label Text="{Binding NamaMK}"
+                                       FontSize="13"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="TailTruncation"
+                                       Grid.Column="0"
+                                       HorizontalOptions="Start" />
+
+                                <Label Text="*KP"
+                                       FontSize="13"
+                                       FontAttributes="Italic"
+                                       TextColor="red"
+                                       VerticalOptions="Center"
+                                       Grid.Column="1"
+                                       HorizontalOptions="End"
+                                       IsVisible="{Binding KeteranganKP, Converter={StaticResource NullToBoolInverseConverter}}" />
+                            </Grid>
+
+                            <Label Text="{Binding Kelas}" Grid.Column="2" FontSize="13" HorizontalOptions="Center"/>
+                            <Label Text="{Binding Prodi}" Grid.Column="3" FontSize="13" HorizontalOptions="Center"/>
+                            <Label Text="{Binding TanggalPertemuan, StringFormat='{0:dd MMM yyyy}'}" Grid.Column="4" FontSize="13" HorizontalOptions="Center"/>
+                            <Label Text="{Binding JamMulai, StringFormat='{0:HH:mm}'}" Grid.Column="5" FontSize="13" HorizontalOptions="Center"/>
+                            <Label Text="{Binding JamSelesai, StringFormat='{0:HH:mm}'}" Grid.Column="6" FontSize="13" HorizontalOptions="Center"/>
+                            <Label Text="{Binding Materi}" Grid.Column="7" FontSize="13" LineBreakMode="TailTruncation" Margin="20,0,0,0"/>
+                            <Label Text="{Binding Partner}" Grid.Column="8" FontSize="13" HorizontalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

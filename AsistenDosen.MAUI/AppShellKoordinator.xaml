@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="AsistenDosen.MAUI.AppShellKoordinator"
+       xmlns:local="clr-namespace:AsistenDosen.MAUI"
+       xmlns:views="clr-namespace:AsistenDosen.MAUI.ViewsKoordinator"
+       xmlns:viewmodel="clr-namespace:AsistenDosen.MAUI.ViewModels"
+       xmlns:mahasiswa="clr-namespace:AsistenDosen.MAUI.ViewsMahasiswa"
+       x:DataType="viewmodel:AppShellViewModel"
+       Shell.TabBarIsVisible="False"
+       Shell.FlyoutBackgroundColor="White">
+
+    <Shell.FlyoutContentTemplate>
+        <DataTemplate>
+            <ScrollView>
+                <StackLayout Padding="10" Spacing="0">
+
+                    <!-- Home -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//home" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="home_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Home"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Asisten Dosen -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//asistendosen" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="asisten_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Asisten Dosen"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Mata Kuliah -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//datamatakuliah" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="mata_kuliah_icon.jpg"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Mata Kuliah"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Persetujuan -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//persetujuan" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="sign_icon.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Jadwal Asisten"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Akun Asisten Dosen -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//akunasistendosen" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="account_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Akun Asisten Dosen"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Rekrutmen Edit -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//rekrutmenedit" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="rekrutmen.jpg"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Rekrutmen Edit"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Pendaftaran -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//datapendaftaran" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="pendaftaran.jpg"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Pendaftaran"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data User -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//datauser" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="icon_user.jpg"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data User"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                </StackLayout>
+            </ScrollView>
+        </DataTemplate>
+    </Shell.FlyoutContentTemplate>
+
+    <FlyoutItem Title="Home" Icon="home_icon.png" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePageKoordinator}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Asisten Dosen" Icon="asisten_icon.png" Route="asistendosen">
+        <ShellContent ContentTemplate="{DataTemplate views:AsistenDosen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Mata Kuliah" Icon="mata_kuliah_icon.jpg" Route="datamatakuliah">
+        <ShellContent ContentTemplate="{DataTemplate views:DataMataKuliah}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Jadwal Asisten" Icon="sign_icon.png" Route="persetujuan">
+        <ShellContent ContentTemplate="{DataTemplate views:Persetujuan}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Akun Asisten Dosen" Icon="account_icon.png" Route="akunasistendosen">
+        <ShellContent ContentTemplate="{DataTemplate views:AkunAsistenDosen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Rekrutmen Edit" Icon="rekrutmen.jpg" Route="rekrutmenedit">
+        <ShellContent ContentTemplate="{DataTemplate views:RekrutmenEditor}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Pendaftaran" Icon="pendaftaran.jpg" Route="datapendaftaran">
+        <ShellContent ContentTemplate="{DataTemplate views:DataPendaftaran}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data User" Icon="icon_user.jpg" Route="datauser">
+        <ShellContent ContentTemplate="{DataTemplate views:DataAllUser}" />
+    </FlyoutItem>
+
+    <!-- Sidebar Footer -->
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="20">
+            <Button Command="{Binding LogoutCommand}"
+                BackgroundColor="Red"
+                Text="Logout"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="20"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

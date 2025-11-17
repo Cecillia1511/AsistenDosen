@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="AsistenDosen.MAUI.AppShellAkademik"
+       xmlns:local="clr-namespace:AsistenDosen.MAUI"
+       xmlns:views="clr-namespace:AsistenDosen.MAUI.ViewsAkademik"
+       xmlns:viewmodel="clr-namespace:AsistenDosen.MAUI.ViewModels"
+       x:DataType="viewmodel:AppShellViewModel"
+       Shell.TabBarIsVisible="False"
+       Shell.FlyoutBackgroundColor="White">
+
+    <Shell.FlyoutContentTemplate>
+        <DataTemplate>
+            <ScrollView>
+                <StackLayout Padding="10" Spacing="0">
+
+                    <!-- Home -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//home" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="home_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Home"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Input Jadwal -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//inputjadwal" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="input.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Input Jadwal"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Master Tahun Akademik-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//tahunakademik" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="schedule_icon.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Tahun Akademik"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Master Mata Kuliah-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//matakuliah" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="mata_kuliah_icon.jpg"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Mata Kuliah"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />         
+                    </Grid>
+
+                    <!-- Data Master Dosen-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//dosen" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="icon_user.jpg"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Dosen"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Master Kelas-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//kelas" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="kelas.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Kelas"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data Master Ruangan-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//ruangan" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="ruangan.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data Ruangan"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data MataKuliahPeriode-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//matakuliahperiode" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="mp.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data MataKuliahSemester"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                    <!-- Data MataKuliahDosen-->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//matakuliahdosen" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                               Source="md.png"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Center"
+                               Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                               Text="Data MataKuliahDosen"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="Black" />
+                    </Grid>
+
+                </StackLayout>
+            </ScrollView>
+        </DataTemplate>
+    </Shell.FlyoutContentTemplate>
+
+    <!-- Flyout Items -->
+    <FlyoutItem Title="Home" Icon="home_icon.png" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePageAkademik}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Input Jadwal" Icon="input.png" Route="inputjadwal">
+        <ShellContent ContentTemplate="{DataTemplate views:InputJadwal}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Tahun Akademik" Icon="schedule_icon.png" Route="tahunakademik">
+        <ShellContent ContentTemplate="{DataTemplate views:TahunAkademik}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Mata Kuliah" Icon="mata_kuliah_icon.jpg" Route="matakuliah">
+        <ShellContent ContentTemplate="{DataTemplate views:MataKuliahPraktikum}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Dosen" Icon="icon_user.jpg" Route="dosen">
+        <ShellContent ContentTemplate="{DataTemplate views:Dosen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Kelas" Icon="kelas.png" Route="kelas">
+        <ShellContent ContentTemplate="{DataTemplate views:Kelas}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data Ruangan" Icon="ruangan.png" Route="ruangan">
+        <ShellContent ContentTemplate="{DataTemplate views:Ruangan}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data MataKuliahSemester" Icon="mp.png" Route="matakuliahperiode">
+        <ShellContent ContentTemplate="{DataTemplate views:MataKuliahPeriode}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Data MataKuliahDosen" Icon="md.png" Route="matakuliahdosen">
+        <ShellContent ContentTemplate="{DataTemplate views:MataKuliahDosen}" />
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="20">
+            <Button Command="{Binding LogoutCommand}"
+                BackgroundColor="Red"
+                Text="Logout"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="20"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

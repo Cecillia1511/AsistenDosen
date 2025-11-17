@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.EditUser"
+             x:Name="Page"
+             Title="Edit Data User"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="50" Spacing="18">
+
+            <!-- Judul -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10" Margin="0,20,0,30">
+                <Label Text="✏️"
+                       FontSize="28"
+                       VerticalOptions="Center"/>
+                <Label Text="Edit Data User"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- Nama Lengkap -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Nama Lengkap:"
+                       FontSize="16"
+                       TextColor="#2C3E50"/>
+                <Entry Text="{Binding Nama}"
+                       Placeholder="Masukkan nama lengkap"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       FontSize="16"
+                       HeightRequest="45"
+                       HorizontalOptions="FillAndExpand" />
+            </VerticalStackLayout>
+
+            <!-- Username -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Username:"
+                       FontSize="16"
+                       TextColor="#2C3E50"/>
+                <Entry Text="{Binding Username}"
+                       Placeholder="Masukkan username"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       FontSize="16"
+                       HeightRequest="45"
+                       HorizontalOptions="FillAndExpand" />
+            </VerticalStackLayout>
+
+            <!-- Password -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Password:"
+                       FontSize="16"
+                       TextColor="#2C3E50"/>
+                <Entry Text="{Binding Password}"
+                       Placeholder="Masukkan password"
+                       IsPassword="True"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       FontSize="16"
+                       HeightRequest="45"
+                       HorizontalOptions="FillAndExpand" />
+            </VerticalStackLayout>
+
+            <!-- Email -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Email:"
+                       FontSize="16"
+                       TextColor="#2C3E50"/>
+                <Entry Text="{Binding Email}"
+                       Placeholder="Masukkan email"
+                       Keyboard="Email"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       FontSize="16"
+                       HeightRequest="45"
+                       HorizontalOptions="FillAndExpand" />
+            </VerticalStackLayout>
+
+            <!-- Role -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Role:"
+                       FontSize="16"
+                       TextColor="#2C3E50"/>
+                <Picker x:Name="RolePicker"
+                        ItemsSource="{Binding Source={x:Reference Page}, Path=AvailableRoles}"
+                        SelectedItem="{Binding Role}"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        FontSize="16"
+                        HeightRequest="50"
+                        HorizontalOptions="FillAndExpand" />
+            </VerticalStackLayout>
+
+            <!-- Tombol Simpan -->
+            <Button Text="💾 Simpan Perubahan"
+                    BackgroundColor="#4B7BE5"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,30,0,10"
+                    Clicked="OnSaveClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

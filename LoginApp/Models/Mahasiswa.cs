@@ -1,10 +1,13 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace LoginApp.Api.Models
 {
     public class Mahasiswa
     {
-        public int Id { get; set; } 
+        [Column("User_ID")]
+        public int Id { get; set; }
+        public string NIM { get; set; } = string.Empty;
         public string Nama { get; set; } = string.Empty;
         public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
@@ -31,6 +34,12 @@ namespace LoginApp.Api.Models
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
+    }
+
+    public class MahasiswaLoginRequest
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
     }
 
 }

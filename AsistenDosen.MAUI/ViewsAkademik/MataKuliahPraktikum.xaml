@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAkademik.MataKuliahPraktikum"
+             Title="Mata Kuliah Praktikum"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView x:Name="MainScrollView">
+        <VerticalStackLayout Padding="40" Spacing="20">
+
+            <Label Text="Input Data Mata Kuliah"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="40"
+                   Margin="0,10,0,30"
+                   TextColor="#333"/>
+
+            <!-- Input Form -->
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Kode MK:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntryKodeMK"
+                       Placeholder="Masukkan Kode MK (contoh: IF101)"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="Nama Mata Kuliah:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntryNamaMK"
+                       Placeholder="Masukkan Nama Mata Kuliah"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="SKS:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Entry x:Name="EntrySKS"
+                       Placeholder="Masukkan jumlah SKS"
+                       Keyboard="Numeric"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Margin="0,0,0,10"/>
+
+                <Label Text="Kategori:"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="Black" />
+                <Picker x:Name="PickerKategori"
+                        TextColor="Black"
+                        BackgroundColor="White"
+                        Margin="0,0,0,10">
+                    <Picker.Items>
+                        <x:String>Praktikum</x:String>
+                        <x:String>Asistensi</x:String>
+                    </Picker.Items>
+                </Picker>
+
+            </VerticalStackLayout>
+
+            <Button x:Name="BtnSimpan"
+                    Text="Simpan"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="OnSimpanClicked"/>
+
+            <BoxView HeightRequest="2" Color="#ccc" Margin="0,20"/>
+
+            <Label Text="Data Mata Kuliah Praktikum"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="28"/>
+
+            <!-- Header Tabel -->
+            <Grid BackgroundColor="#eeeeee"
+                  Padding="10"
+                  ColumnDefinitions="*,2*,*,*,*,*"
+                  RowDefinitions="Auto"
+                  Margin="0,0,0,5">
+
+                <Label Text="Kode MK" FontAttributes="Bold" Grid.Column="0" HorizontalOptions="Center" TextColor="Black"/>
+                <Label Text="Nama MK" FontAttributes="Bold" Grid.Column="1" TextColor="Black"/>
+                <Label Text="SKS" FontAttributes="Bold" Grid.Column="2" HorizontalOptions="Center" TextColor="Black"/>
+                <Label Text="Kategori" FontAttributes="Bold" Grid.Column="3" HorizontalOptions="Center" TextColor="Black"/>
+                <Label Text="Edit" FontAttributes="Bold" Grid.Column="4" HorizontalOptions="Center" TextColor="Black"/>
+                <Label Text="Delete" FontAttributes="Bold" Grid.Column="5" HorizontalOptions="Center" TextColor="Black"/>
+            </Grid>
+
+            <!-- Isi Tabel -->
+            <CollectionView x:Name="MKList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10"
+                              ColumnDefinitions="*,2*,*,*,*,*"
+                              RowDefinitions="Auto"
+                              BackgroundColor="White"
+                              Margin="0,1">
+
+                            <Label Text="{Binding Kode_MK}" Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+                            <Label Text="{Binding NamaMK}" Grid.Column="1" VerticalOptions="Center" TextColor="Black"/>
+                            <Label Text="{Binding SKS}" Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+                            <Label Text="{Binding NamaKategori}" Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+
+                            <Button Text="Edit"
+                                    Grid.Column="4"
+                                    BackgroundColor="#FFA500"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    WidthRequest="100"
+                                    Padding="8,2"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditClicked"/>
+
+                            <Button Text="Hapus"
+                                    Grid.Column="5"
+                                    BackgroundColor="#E81123"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    WidthRequest="100"
+                                    Padding="8,2"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnDeleteClicked"/>
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

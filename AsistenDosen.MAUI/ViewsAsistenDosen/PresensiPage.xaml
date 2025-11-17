@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AsistenDosen.MAUI.ViewsAsistenDosen.PresensiPage"
+    Title="Presensi Asisten Dosen"
+    BackgroundColor="#f5f5f5">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="45"
+        VerticalOptions="Center"
+        HorizontalOptions="Center">
+
+        <!-- Judul -->
+        <Label 
+            Text="Presensi Asisten Dosen"
+            FontSize="40"
+            FontAttributes="Bold"
+            TextColor="#ff7043"
+            HorizontalOptions="Center" />
+
+        <!-- Tanggal -->
+        <Label 
+            x:Name="TanggalLabel"
+            FontSize="25"
+            TextColor="Black"
+            HorizontalOptions="Center" />
+
+        <!-- Jam real-time -->
+        <Label 
+            x:Name="JamLabel"
+            FontSize="30"
+            FontAttributes="Bold"
+            TextColor="Black"
+            HorizontalOptions="Center" />
+
+        <!-- Tombol-tombol -->
+        <HorizontalStackLayout Spacing="50" HorizontalOptions="Center">
+            <Button 
+                x:Name="CheckInButton"
+                Text="CHECK-IN"
+                BackgroundColor="#00C853"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="8"
+                WidthRequest="150"
+                Clicked="OnCheckInClicked"/>
+
+            <Button 
+                x:Name="CheckOutButton"
+                Text="CHECK-OUT"
+                BackgroundColor="#B71C1C"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="8"
+                WidthRequest="150"
+                Clicked="OnCheckOutClicked"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

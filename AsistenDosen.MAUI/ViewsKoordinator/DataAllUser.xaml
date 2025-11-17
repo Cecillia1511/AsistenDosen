@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.DataAllUser"
+             Title="Data Semua User"
+             BackgroundColor="#f5f5f5">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="50">
+
+            <!-- 🔹 HEADER -->
+            <Label Text="🙏 Daftar Data Semua User 🙏"
+               FontSize="40"
+               FontAttributes="Bold"
+               TextColor="DarkBlue"
+               HorizontalOptions="Center"
+               Margin="0,20,0,40"/>
+
+            <!-- 🔹 FORM TAMBAH USER -->
+            <Frame HasShadow="True"
+                   CornerRadius="10"
+                   Padding="20"
+                   Margin="0,0,0,30"
+                   BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="➕ Tambah User Baru"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="DarkSlateBlue"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,30"/>
+
+                    <!-- Grid input rapi -->
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="20"
+                          RowSpacing="12">
+
+                        <!-- Baris 1 -->
+                        <Entry x:Name="namaEntry"
+                               Placeholder="Nama Lengkap"
+                               TextColor="Black"
+                               Grid.Row="0" Grid.Column="0" />
+                        <Entry x:Name="usernameEntry"
+                               Placeholder="Username"
+                               TextColor="Black"
+                               Grid.Row="0" Grid.Column="1" />
+
+                        <!-- Baris 2 -->
+                        <Entry x:Name="passwordEntry"
+                               Placeholder="Password"
+                               TextColor="Black"
+                               IsPassword="True"
+                               Grid.Row="1" Grid.Column="1" />
+                        <Entry x:Name="emailEntry"
+                               TextColor="Black"
+                               Placeholder="Email"
+                               Grid.Row="1" Grid.Column="0" />
+
+                        <!-- Baris 3 -->
+                        <Grid Grid.Row="2" Grid.ColumnSpan="2"
+                              ColumnDefinitions="100,5*"
+                              ColumnSpacing="10">
+                            <Label Text="Role:"
+                                   VerticalOptions="Center"
+                                   FontSize="24"
+                                   Margin="12,0,0,0"
+                                   FontAttributes="Bold"/>
+                            <Picker x:Name="roleEntry"
+                                    BackgroundColor="#f0f0f0"
+                                    TextColor="Black"
+                                    ItemsSource="{Binding AvailableRoles}"
+                                    Grid.Column="1"
+                                    HeightRequest="40"/>
+                        </Grid>
+                    </Grid>
+
+                    <Button Text="Simpan User"
+                        x:Name="btnSaveUser"
+                        Margin="0,10,0,0"
+                        BackgroundColor="#4B7BE5"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="45"
+                        Clicked="OnSaveUserClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- 🔹 FILTER DAN SEARCH DALAM 1 BARIS -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,40,0,15">
+                <!-- Search -->
+                <SearchBar x:Name="searchBar"
+                       Placeholder="Cari berdasarkan nama atau username..."
+                       TextChanged="OnSearchTextChanged"
+                       HeightRequest="40"
+                       BackgroundColor="White"
+                       TextColor="Black"
+                       Grid.Column="0"
+                       Margin="0,0,10,0"/>
+
+                <!-- Filter Dropdown -->
+                <Picker x:Name="rolePicker"
+                        Title="Filter Role"
+                        SelectedIndexChanged="OnRoleChanged"
+                        HeightRequest="50"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        Grid.Column="1"
+                        WidthRequest="250"/>
+
+            </Grid>
+
+            <!-- 🔹 TABEL USER -->
+            <Frame HasShadow="True"
+               CornerRadius="10"
+               Padding="10"
+               BackgroundColor="White">
+                <CollectionView x:Name="userCollection"
+                            ItemsSource="{Binding Users}"
+                            SelectionMode="None">
+                    <CollectionView.Header>
+                        <!-- Header kolom -->
+                        <Grid Padding="10" BackgroundColor="LightGrey" ColumnDefinitions="50,1.5*,*,*,2.5*,*,1*">
+                            <Label Text="No" FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Label Text="Nama" FontAttributes="Bold" Grid.Column="1" VerticalOptions="Center"/>
+                            <Label Text="Username" FontAttributes="Bold" Grid.Column="2" />
+                            <Label Text="Password" FontAttributes="Bold" Grid.Column="3" HorizontalOptions="Center"/>
+                            <Label Text="Email" FontAttributes="Bold" Grid.Column="4"/>
+                            <Label Text="Role" FontAttributes="Bold" Grid.Column="5"/>
+                            <Label Text="Edit?" FontAttributes="Bold" Grid.Column="6" HorizontalOptions="Center" />
+                        </Grid>
+                    </CollectionView.Header>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                                  ColumnDefinitions="50,1.5*,*,*,2.5*,*,1*"
+                                  RowSpacing="8"
+                                  BackgroundColor="{Binding BackgroundColor}">
+                                <Label Text="{Binding No}" Grid.Column="0" VerticalOptions="Center"/>
+                                <Label Text="{Binding Nama}" Grid.Column="1" VerticalOptions="Center" />
+                                <Label Text="{Binding Username}" Grid.Column="2" VerticalOptions="Center"/>
+                                <Label Text="{Binding Password}" Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Text="{Binding Email}" Grid.Column="4" VerticalOptions="Center"/>
+                                <Label Text="{Binding Role}" Grid.Column="5" VerticalOptions="Center"/>
+
+                                <!-- Tombol Edit -->
+                                <Button Text="Edit"
+                                        Grid.Column="6"
+                                        Padding="5,0"
+                                        BackgroundColor="#4B7BE5"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        VerticalOptions="Center"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding User_ID}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+    
+</ContentPage>

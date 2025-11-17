@@ -1,9 +1,8 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:LoginApp.Maui.Utilities"
-             x:Class="LoginApp.Maui.App">
-
+             xmlns:local="clr-namespace:LoginApp.MAUI"
+             x:Class="LoginApp.MAUI.App">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -11,10 +10,6 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
                 <ResourceDictionary Source="Resources/Styles/AppStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-            <!-- Daftarin converter -->
-            <local:BoolToColorConverter x:Key="BoolToColorConverter" />
-            <local:BoolToStatusConverter x:Key="BoolToStatusConverter" />
         </ResourceDictionary>
        
     </Application.Resources>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsAkademik.EditJadwal"
+             Title="Edit Jadwal"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="50" Spacing="20" BackgroundColor="#f5f5f5">
+
+            <Label Text="✎ Edit Jadwal Perkuliahan"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="Black"
+                   Margin="0,0,0,30" />
+
+            <Grid ColumnDefinitions="225,*"
+                  RowSpacing="20"
+                  ColumnSpacing="20"
+                  Padding="0,0,40,0">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ======= Tahun Akademik (DISABLED) ======= -->
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="Tahun Akademik"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="{Binding TahunAkademikLabel}"
+                        BackgroundColor="#E0E0E0"
+                        TextColor="Black"
+                        HeightRequest="45"
+                        CornerRadius="8"
+                        IsEnabled="False"/>
+
+                <!-- ======= Mata Kuliah (DISABLED) ======= -->
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="Mata Kuliah"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="{Binding MataKuliahLabel}"
+                        BackgroundColor="#E0E0E0"
+                        TextColor="Black"
+                        HeightRequest="45"
+                        CornerRadius="8"
+                        IsEnabled="False"/>
+
+                <!-- ======= Kelas ======= -->
+                <Label Grid.Row="2" Grid.Column="0"
+                       Text="Kelas"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Grid Grid.Row="2" Grid.Column="1" RowSpacing="5">
+                    <Frame BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                        <Button Text="{Binding KelasLabel}"
+                                Command="{Binding ToggleKelasDropdownCommand}"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <Frame IsVisible="{Binding IsKelasDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <VerticalStackLayout>
+                            <SearchBar Placeholder="Cari kelas..."
+                                       Text="{Binding KelasSearchText}" />
+                            <CollectionView ItemsSource="{Binding FilteredKelasList}"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnKelasSelected"
+                                            HeightRequest="150"
+                                            BackgroundColor="White">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Label}" Padding="12" />
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- ======= Dosen ======= -->
+                <Label Grid.Row="3" Grid.Column="0"
+                       Text="Dosen"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Grid Grid.Row="3" Grid.Column="1" RowSpacing="5">
+                    <Frame BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                        <Button Text="{Binding DosenLabel}"
+                                Command="{Binding ToggleDosenDropdownCommand}"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <Frame IsVisible="{Binding IsDosenDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <VerticalStackLayout>
+                            <SearchBar Placeholder="Cari dosen..."
+                                       Text="{Binding DosenSearchText}" />
+                            <CollectionView ItemsSource="{Binding FilteredDosenList}"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnDosenSelected"
+                                            HeightRequest="150"
+                                            BackgroundColor="White">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Label}" Padding="12" />
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- ======= Hari ======= -->
+                <Label Grid.Row="4" Grid.Column="0"
+                       Text="Hari"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Grid Grid.Row="4" Grid.Column="1" RowSpacing="5">
+                    <Frame BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                        <Button Text="{Binding HariLabel}"
+                                Command="{Binding ToggleHariDropdownCommand}"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <Frame IsVisible="{Binding IsHariDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <VerticalStackLayout>
+                            <SearchBar Placeholder="Cari hari..."
+                                       Text="{Binding HariSearchText}" />
+                            <CollectionView ItemsSource="{Binding FilteredHariList}"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnHariSelected"
+                                            HeightRequest="150"
+                                            BackgroundColor="White">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Label}" Padding="12" />
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- ======= Waktu ======= -->
+                <Label Grid.Row="5" Grid.Column="0"
+                       Text="Waktu"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Grid Grid.Row="5" Grid.Column="1" RowSpacing="5">
+                    <Frame BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                        <Button Text="{Binding WaktuLabel}"
+                                Command="{Binding ToggleWaktuDropdownCommand}"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <Frame IsVisible="{Binding IsWaktuDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <VerticalStackLayout>
+                            <SearchBar Placeholder="Cari waktu..."
+                                       Text="{Binding WaktuSearchText}" />
+                            <CollectionView ItemsSource="{Binding FilteredWaktuList}"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnWaktuSelected"
+                                            HeightRequest="150"
+                                            BackgroundColor="White">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Label}" Padding="12" />
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- ======= Ruangan ======= -->
+                <Label Grid.Row="6" Grid.Column="0"
+                       Text="Ruangan"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+
+                <Grid Grid.Row="6" Grid.Column="1" RowSpacing="5">
+                    <Frame BorderColor="#ddd" CornerRadius="8" Padding="0" HasShadow="False">
+                        <Button Text="{Binding RuanganLabel}"
+                                Command="{Binding ToggleRuanganDropdownCommand}"
+                                BackgroundColor="White"
+                                TextColor="Black"
+                                HeightRequest="45"/>
+                    </Frame>
+
+                    <Frame IsVisible="{Binding IsRuanganDropdownVisible}"
+                           BorderColor="#ddd" CornerRadius="8" Padding="5" HasShadow="True" ZIndex="10">
+                        <VerticalStackLayout>
+                            <SearchBar Placeholder="Cari ruangan..."
+                                       Text="{Binding RuanganSearchText}" />
+                            <CollectionView ItemsSource="{Binding FilteredRuanganList}"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnRuanganSelected"
+                                            HeightRequest="150"
+                                            BackgroundColor="White">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Label}" Padding="12" />
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+            </Grid>
+
+            <Button Text="Simpan Perubahan"
+                    Command="{Binding SimpanJadwalCommand}"
+                    BackgroundColor="#007AFF"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    WidthRequest="200"
+                    Margin="0,30,50,10"
+                    HorizontalOptions="EndAndExpand" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

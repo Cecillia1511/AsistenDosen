@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsMahasiswa.MenentukanJadwal"
+             xmlns:viewmodels="clr-namespace:AsistenDosen.MAUI.ViewModels"
+             Title="MenentukanJadwal"
+             x:DataType="viewmodels:PendaftaranViewModel"
+             BackgroundColor="#f5f5f5">
+
+    <Grid Padding="20">
+
+        <!-- Konten Utama -->
+        <ScrollView>
+            <VerticalStackLayout Spacing="16">
+
+                <Label Text="Menentukan Jadwal Mengajar" 
+                       HorizontalOptions="Center" 
+                       FontAttributes="Bold" 
+                       FontSize="35" 
+                       TextColor="ForestGreen"
+                       Padding="0,30,0,30"/>
+
+                <!-- Tombol Muat Jadwal -->
+                <Button Text="Muat Jadwal"
+                        Command="{Binding LoadJadwalCommand}"
+                        BackgroundColor="#3b82f6"
+                        TextColor="White"
+                        CornerRadius="8" 
+                        Margin="0,0,0,20"/>
+
+                <!-- Header Tabel -->
+                <Frame BorderColor="#ccc"
+                       CornerRadius="6"
+                       Padding="8"
+                       BackgroundColor="#f0f0f0">
+                    <Grid ColumnDefinitions="75, 150, *, 75, 75, 150, 150, 150">
+                        <Label Grid.Column="0" Text="Pilih" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="1" Text="Kode MK" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="2" Text="Nama MK" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Start"/>
+                        <Label Grid.Column="3" Text="SKS" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="4" Text="Kelas" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="5" Text="Hari" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="6" Text="Jam Mulai" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        <Label Grid.Column="7" Text="Jam Selesai" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- CollectionView Data -->
+                <CollectionView ItemsSource="{Binding JadwalList}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:JadwalItem">
+                            <Frame BorderColor="#eee"
+                                   BackgroundColor="White"
+                                   CornerRadius="6"
+                                   Padding="8"
+                                   Margin="0,2"
+                                   HorizontalOptions="Center">
+                                <Grid ColumnDefinitions="75, 130, *, 70, 80, 130, 150, 150" ColumnSpacing="6">
+                                    <CheckBox Grid.Column="0"
+                                              IsChecked="{Binding IsSelected}"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding KodeMk}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding NamaMk}" HorizontalOptions="Start" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding Sks}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Label Grid.Column="4" Text="{Binding NamaKelas}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Label Grid.Column="5" Text="{Binding NamaHari}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Label Grid.Column="6" Text="{Binding WaktuMulai}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Label Grid.Column="7" Text="{Binding WaktuSelesai}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Tombol Lihat Jadwal Dipilih -->
+                <Button Text="Simpan Jadwal"
+                        Command="{Binding LihatJadwalDipilihCommand}"
+                        BackgroundColor="#10b981"
+                        TextColor="White"
+                        WidthRequest="250"
+                        Margin="0,20"
+                        CornerRadius="8"
+                        HorizontalOptions="End"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Popup Overlay -->
+        <Frame BackgroundColor="White"
+               CornerRadius="12"
+               Padding="16"
+               IsVisible="{Binding IsPopupVisible}"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               HasShadow="True"
+               WidthRequest="700"
+               HeightRequest="400">
+            <StackLayout Spacing="12">
+
+                <Label Text="Konfirmasi Jadwal"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+
+                <ListView ItemsSource="{Binding JadwalDipilih}" HasUnevenRows="True" BackgroundColor="LightGray">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:JadwalItem">
+                            <ViewCell>
+                                <Frame BackgroundColor="White" CornerRadius="6" Padding="8" Margin="0,2">
+                                    <Grid ColumnDefinitions="75, 130, *, 70, 80, 130, 150, 150" ColumnSpacing="6">
+                                        <Label Grid.Column="0" Text="{Binding KodeMk}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="1" Text="{Binding NamaMk}" HorizontalOptions="Start"/>
+                                        <Label Grid.Column="2" Text="{Binding Sks}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="3" Text="{Binding NamaKelas}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="4" Text="{Binding NamaHari}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="5" Text="{Binding WaktuMulai}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="6" Text="{Binding WaktuSelesai}" HorizontalOptions="Center"/>
+                                        <Label Grid.Column="7" Text="{Binding IsSelected}" HorizontalOptions="Center"/>
+                                    </Grid>
+                                </Frame>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="16">
+                    <Button Text="Simpan"
+                            Command="{Binding SimpanJadwalCommand}"
+                            BackgroundColor="#10b981"
+                            TextColor="White"
+                            WidthRequest="100"
+                            CornerRadius="8"/>
+                    <Button Text="Batal"
+                            Command="{Binding BatalCommand}"
+                            BackgroundColor="#ef4444"
+                            TextColor="White"
+                            WidthRequest="100"
+                            CornerRadius="8"/>
+                </HorizontalStackLayout>
+
+            </StackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>

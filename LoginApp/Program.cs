@@ -57,6 +57,7 @@ if (app.Environment.IsDevelopment())
 
 // Pipeline order
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseRouting();
 

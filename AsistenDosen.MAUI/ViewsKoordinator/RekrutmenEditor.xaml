@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsKoordinator.RekrutmenEditor"
+             Title="RekrutmenEditor"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <Grid ColumnDefinitions="2*,3*" Padding="30" RowDefinitions="Auto,*" Margin="0,10,0,20">
+
+            <!-- Poster + Tombol Upload -->
+            <VerticalStackLayout Grid.Column="0" Spacing="10" Margin="10">
+                <Frame CornerRadius="10" HasShadow="True">
+                    <Image x:Name="posterImage"
+                           Aspect="AspectFill"
+                           Source="poster_gj2526.png" />
+                </Frame>
+
+                <Button Text="Upload Poster"
+                        BackgroundColor="DarkRed"
+                        TextColor="White"
+                        Clicked="OnUploadPosterClicked"/>
+            </VerticalStackLayout>
+
+            <!-- Informasi -->
+            <VerticalStackLayout Grid.Column="1" Spacing="15" Padding="10">
+                <Label Text="Rekrutmen Asisten Dosen"
+                       FontSize="35"
+                       Margin="0,0,0,15"
+                       FontAttributes="Bold"
+                       TextColor="DarkRed" />
+
+                <Label Text="Deksripsi Rekrutmen" 
+                       FontSize="22"
+                       FontAttributes="Bold"/>
+                
+                <Editor x:Name="deskripsiEditor"
+                        Placeholder="Tulis deskripsi rekrutmen di sini..."
+                        AutoSize="TextChanges"
+                        HeightRequest="120"
+                        BackgroundColor="LightGray"
+                        TextColor="Black" />
+
+                <Label Text="Tanggal Penting!" 
+                       FontSize="22"
+                       FontAttributes="Bold"/>
+                
+                <Editor x:Name="tanggalPenting"
+                        Placeholder="Tulis tanggal penting..."
+                        AutoSize="TextChanges"
+                        HeightRequest="120"
+                        BackgroundColor="LightGray"
+                        TextColor="Black" />
+
+                <Label Text="Syarat" 
+                       FontSize="22"
+                       FontAttributes="Bold"/>
+
+                <Editor x:Name="persyaratanEditor"
+                        Placeholder="Tuliskan persyaratan..."
+                        AutoSize="TextChanges"
+                        HeightRequest="100"
+                        BackgroundColor="LightGray"
+                        TextColor="Black" />
+
+                <Label Text="Kontak Praktikum" 
+                       FontSize="22"
+                       FontAttributes="Bold"/>
+                
+                <Editor x:Name="contactPraktikum"
+                        Placeholder="Tuliskan kontak praktikum yang bisa dihubungi..."
+                        AutoSize="TextChanges"
+                        HeightRequest="100"
+                        BackgroundColor="LightGray"
+                        TextColor="Black" />
+
+                <Label Text="Tertarik menjadi Asisten Dosen?"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+
+                <Button Text="Daftar"
+                    BackgroundColor="#662382"
+                    TextColor="White"
+                    Clicked="OnDaftarClicked"/>
+
+
+                <Button Text="Simpan"
+                        BackgroundColor="Green"
+                        Margin="0,30,0,0"
+                        TextColor="White"
+                        Clicked="OnSaveClicked"/>
+
+                <Button Text="Preview"
+                        BackgroundColor="#662382"
+                        TextColor="White"
+                        Clicked="OnReadClicked"/>
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+    
+</ContentPage>

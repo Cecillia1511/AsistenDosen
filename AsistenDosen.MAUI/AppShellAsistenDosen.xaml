@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="AsistenDosen.MAUI.AppShellAsistenDosen"
+       xmlns:local="clr-namespace:AsistenDosen.MAUI"
+       xmlns:views="clr-namespace:AsistenDosen.MAUI.ViewsAsistenDosen"
+       xmlns:viewmodel="clr-namespace:AsistenDosen.MAUI.ViewModels"
+       x:DataType="viewmodel:AppShellViewModel"
+       Shell.TabBarIsVisible="False"
+       Shell.FlyoutBackgroundColor="White">
+
+
+    <Shell.FlyoutContentTemplate>
+        <DataTemplate>
+            <ScrollView>
+                <StackLayout Padding="10" Spacing="0">
+
+                    <!-- Home -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//home" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="home_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Home"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                        </Grid>
+
+                    <!-- jadwal -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//jadwal" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="schedule_icon.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Jadwal Mengajar"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- presensi -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//presensi" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="presensi.jpeg"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Presensi"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                    <!-- rekapitulasi -->
+                    <Grid ColumnDefinitions="Auto,*" Padding="14,12" BackgroundColor="White">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFlyoutItemTapped" CommandParameter="//rekap" />
+                        </Grid.GestureRecognizers>
+                        <Image Grid.Column="0"
+                           Source="rekap.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           VerticalOptions="Center"
+                           Margin="0,0,14,0" />
+                        <Label Grid.Column="1"
+                           Text="Rekapitulasi"
+                           FontSize="16"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    </Grid>
+
+                </StackLayout>
+            </ScrollView>
+        </DataTemplate>
+    </Shell.FlyoutContentTemplate>
+
+
+    <!-- Flyout Items -->
+    <FlyoutItem Title="Home" Icon="home_icon.png" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePageAsistenDosen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Jadwal Mengajar" Icon="schedule_icon.png" Route="jadwal">
+        <ShellContent ContentTemplate="{DataTemplate views:JadwalMengajar}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Presensi" Icon="presensi.jpeg" Route="presensi">
+        <ShellContent ContentTemplate="{DataTemplate views:PresensiPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Rekapitulasi" Icon="rekap.png" Route="rekap">
+        <ShellContent ContentTemplate="{DataTemplate views:Rekapitulasi}" />
+    </FlyoutItem>
+
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="20">
+            <Button Command="{Binding LogoutCommand}"
+                BackgroundColor="Red"
+                Text="Logout"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="20"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+    
+</Shell>

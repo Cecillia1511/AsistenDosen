@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AsistenDosen.MAUI.ViewsMahasiswa.RegisterMahasiswa"
+             Title="RegisterMahasiswa"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout BackgroundColor="White">
+            <Grid ColumnDefinitions="auto,*" Padding="50">
+                <!-- Back Button -->
+                <Button Text="Back"
+                    Clicked="BackClicked"
+                    FontAttributes="Bold"
+                    BackgroundColor="DarkRed"
+                    CornerRadius="10"
+                    FontSize="20"
+                    Margin="0,0,50,0"
+                    WidthRequest="150"
+                    HeightRequest="30"
+                    Grid.Column="0"
+                    HorizontalOptions="End"
+                    VerticalOptions="End" />
+
+                <!-- Title -->
+                <Label Text="Register Akun Mahasiswa"
+                   Grid.Column="1"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   FontSize="40"
+                   WidthRequest="650"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </Grid>
+
+            <!-- ISI DATA -->
+            <!-- Nama -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Nama"
+                   FontSize="25"
+                   WidthRequest="150"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Start"
+                   FontAttributes="Bold"/>
+                <Entry Text="{Binding Nama}"
+                   WidthRequest="600"
+                   HeightRequest="50"
+                   Placeholder="Nama Lengkap"
+                   TextColor="Black"
+                   FontSize="25"
+                   FontAttributes="None"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </StackLayout>
+
+            <!-- Username -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Username"
+                   FontSize="25"
+                   WidthRequest="150"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Start"
+                   FontAttributes="Bold" />
+                <Entry Text="{Binding Username}"
+                   WidthRequest="600"
+                   HeightRequest="50"
+                   Placeholder="Username  (tidak boleh menggunakan NIM)"
+                   TextColor="Black"
+                   FontSize="25"
+                   FontAttributes="None"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </StackLayout>
+
+            <!-- Email -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Email"
+                   FontSize="25"
+                   WidthRequest="150"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Start"
+                   FontAttributes="Bold" />
+                <Entry Text="{Binding Email}"
+                   WidthRequest="600"
+                   HeightRequest="50"
+                   Placeholder="Email Untar"
+                   TextColor="Black"
+                   FontSize="25"
+                   FontAttributes="None"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </StackLayout>
+
+            <!-- Password -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Password"
+                   FontSize="25"
+                   WidthRequest="150"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Start"
+                   FontAttributes="Bold" />
+                <Entry Text="{Binding Password}"
+                   IsPassword="True"
+                   WidthRequest="600"
+                   HeightRequest="50"
+                   Placeholder="Password  (min 5 karakter)"
+                   TextColor="Black"
+                   FontSize="25"
+                   FontAttributes="None"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </StackLayout>
+
+            <!-- Konfirmasi Password -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Konfirmasi"
+                   FontSize="25"
+                   WidthRequest="150"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Start"
+                   FontAttributes="Bold" />
+                <Entry Text="{Binding ConfirmPassword}"
+                   IsPassword="True"
+                   WidthRequest="600"
+                   HeightRequest="50"
+                   Placeholder="Konfirmasi Password"
+                   TextColor="Black"
+                   FontSize="25"
+                   FontAttributes="None"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            </StackLayout>
+
+
+            <!-- Tombol Register -->
+            <Button Text="Register Mahasiswa"
+                Command="{Binding RegisterCommand}"
+                WidthRequest="300"
+                HeightRequest="50"
+                Margin="50,50,0,0"
+                HorizontalOptions="Center"
+                FontAttributes="Bold"
+                BackgroundColor="#007AFF"
+                TextColor="White" />
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
